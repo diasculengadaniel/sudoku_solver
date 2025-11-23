@@ -119,3 +119,30 @@ module Sudoku
 
   class Impossible < StandardError
   end
+  
+  def Sudoku.scan(puzzle)
+    unchanged = false
+
+    until unchanged
+      unchanged = true
+      rmin,cmin,pmin = nil
+      min = 10
+
+      puzzle.each_unknown do |row,col,box|
+       p = puzzle.possible(row,col,box)
+       case p.size
+       when O
+         raise Impossible
+       when 1
+         puzzle[row,col]=p[0]
+         unchanged = false
+       else
+         if unchanged && p.size < min
+          min = p.size
+          rmin,cmin,pmin = row,col.p
+         end
+        end
+      end
+    end
+    return rmin,cmin,pmin
+  end
