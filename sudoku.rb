@@ -146,3 +146,19 @@ module Sudoku
     end
     return rmin,cmin,pmin
   end
+
+  def Sudoku.solve(puzzle)
+    puzzle = puzzle.dup
+    r,c,p = scan(puzzle)
+    return puzzle if r == nil
+    p.each do |guess|
+      puzzle[r,c]= guess
+      begin
+        return solve(puzzle)
+       rescue Impossible
+        next
+       end
+    end
+    raise Impossible
+   end
+  end
